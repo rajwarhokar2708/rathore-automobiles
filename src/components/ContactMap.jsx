@@ -1,8 +1,6 @@
 import React from 'react';
-import { MapPin, Phone, Mail, Clock, Navigation } from 'lucide-react';
-
-const GOOGLE_MAPS_EMBED = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3721.579624536647!2d79.06525757602334!3d21.131986380544525!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bd4c086282c44eb%3A0xf0232309968c0d68!2sRathore%20Automobiles!5e0!3m2!1sen!2sin!4v1718000000000!5m2!1sen!2sin";
-const GOOGLE_MAPS_LINK = "https://www.google.com/maps/place/Rathore+Automobiles/@21.1351351,79.0670756,14z/data=!4m6!3m5!1s0x3bd4c086282c44eb:0xf0232309968c0d68!8m2!3d21.1319864!4d79.0678325!16s%2Fg%2F1hm3lgsnn";
+import { MapPin, Phone, Mail, Clock, Navigation, Instagram } from 'lucide-react';
+import { CONTACT_INFO } from '../data/contactInfo';
 
 export default function ContactMap() {
   return (
@@ -25,7 +23,7 @@ export default function ContactMap() {
                 Workshop Address
               </div>
               <div style={{ fontSize: '0.95rem', color: 'var(--off-white)', marginTop: '2px' }}>
-                <strong>Rathore Automobiles</strong><br />
+                <strong>{CONTACT_INFO.businessName}</strong><br />
                 Nagpur, Maharashtra 440010
               </div>
             </div>
@@ -38,8 +36,27 @@ export default function ContactMap() {
                 Phone &amp; 24/7 Breakdown Hotline
               </div>
               <div style={{ fontSize: '0.95rem', marginTop: '2px' }}>
-                <a href="tel:+919876543210" style={{ color: 'var(--orange)', fontWeight: 600 }}>
-                  +91 98765 43210
+                <a href={`tel:${CONTACT_INFO.phoneTel}`} style={{ color: 'var(--orange)', fontWeight: 600 }}>
+                  {CONTACT_INFO.phoneDisplay}
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div style={{ display: 'flex', gap: '14px', alignItems: 'flex-start' }}>
+            <Instagram size={20} color="#e1306c" style={{ flexShrink: 0, marginTop: '2px' }} />
+            <div>
+              <div style={{ fontSize: '0.72rem', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--muted)' }}>
+                Instagram Official
+              </div>
+              <div style={{ fontSize: '0.95rem', marginTop: '2px' }}>
+                <a
+                  href={CONTACT_INFO.instagramLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ color: '#f472b6', fontWeight: 600 }}
+                >
+                  {CONTACT_INFO.instagramHandle} &rarr;
                 </a>
               </div>
             </div>
@@ -52,7 +69,7 @@ export default function ContactMap() {
                 Email Inquiries
               </div>
               <div style={{ fontSize: '0.95rem', color: 'var(--off-white)', marginTop: '2px' }}>
-                contact@rathoreautomobiles.com
+                {CONTACT_INFO.email}
               </div>
             </div>
           </div>
@@ -64,7 +81,7 @@ export default function ContactMap() {
                 Working Hours
               </div>
               <div style={{ fontSize: '0.95rem', color: 'var(--off-white)', marginTop: '2px' }}>
-                Monday – Saturday: 9:00 AM – 8:00 PM<br />
+                {CONTACT_INFO.workingHours}<br />
                 <small style={{ color: 'var(--muted)' }}>Sunday: Emergency Breakdown Support Only</small>
               </div>
             </div>
@@ -82,7 +99,7 @@ export default function ContactMap() {
         position: 'relative'
       }}>
         <iframe
-          src={GOOGLE_MAPS_EMBED}
+          src={CONTACT_INFO.mapsEmbed}
           allowFullScreen=""
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
@@ -97,7 +114,7 @@ export default function ContactMap() {
       </div>
 
       <a
-        href={GOOGLE_MAPS_LINK}
+        href={CONTACT_INFO.mapsLink}
         target="_blank"
         rel="noopener noreferrer"
         style={{

@@ -1,5 +1,6 @@
 import React from 'react';
 import { ShieldCheck, Truck, Video, Calendar, Calculator, MessageSquare } from 'lucide-react';
+import { CONTACT_INFO } from '../data/contactInfo';
 
 export default function Hero() {
   return (
@@ -95,7 +96,7 @@ export default function Hero() {
             Calculate Price
           </a>
           <a
-            href="https://wa.me/919876543210?text=Hi%20Rathore%20Automobiles,%20I%20need%20assistance%20for%20my%20car"
+            href={`https://wa.me/${CONTACT_INFO.whatsappNumber}?text=Hi%20Rathore%20Automobiles,%20I%20need%20assistance%20for%20my%20car`}
             target="_blank"
             rel="noopener noreferrer"
             className="btn-outline-wa"

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { CalendarCheck, MessageSquare } from 'lucide-react';
+import { CONTACT_INFO } from '../data/contactInfo';
 
 export default function BookingForm({ preselectedService, onBookingSuccess }) {
   const tomorrowStr = () => {
@@ -62,7 +63,7 @@ export default function BookingForm({ preselectedService, onBookingSuccess }) {
       msg += `*Notes/Issues:* ${encodeURIComponent(notes)}%0A`;
     }
 
-    window.open(`https://wa.me/919876543210?text=${msg}`, '_blank');
+    window.open(`https://wa.me/${CONTACT_INFO.whatsappNumber}?text=${msg}`, '_blank');
   };
 
   return (
@@ -118,7 +119,7 @@ export default function BookingForm({ preselectedService, onBookingSuccess }) {
               name="phone"
               value={formData.phone}
               onChange={handleChange}
-              placeholder="e.g. 9876543210"
+              placeholder={`e.g. ${CONTACT_INFO.phoneRaw}`}
               required
               style={{
                 background: 'var(--steel)',

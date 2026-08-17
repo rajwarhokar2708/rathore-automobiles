@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Phone, ArrowRight, Menu, X, Wrench } from 'lucide-react';
+import { Phone, ArrowRight, Menu, X, Wrench, Instagram } from 'lucide-react';
+import { CONTACT_INFO } from '../data/contactInfo';
 
 export default function Navbar() {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
@@ -81,7 +82,7 @@ export default function Navbar() {
           <nav className="nav-links" style={{
             display: 'flex',
             alignItems: 'center',
-            gap: '28px',
+            gap: '24px',
             fontSize: '0.88rem',
             fontWeight: 500,
             textTransform: 'uppercase',
@@ -105,9 +106,40 @@ export default function Navbar() {
             ))}
           </nav>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+            {/* Instagram Quick Link */}
             <a
-              href="tel:+919876543210"
+              href={CONTACT_INFO.instagramLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram Page"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                width: '38px',
+                height: '38px',
+                borderRadius: 'var(--radius)',
+                border: '1px solid var(--line)',
+                color: 'var(--off-white)',
+                transition: 'var(--transition)'
+              }}
+              onMouseEnter={e => {
+                e.currentTarget.style.borderColor = '#e1306c';
+                e.currentTarget.style.color = '#e1306c';
+                e.currentTarget.style.background = 'rgba(225, 48, 108, 0.1)';
+              }}
+              onMouseLeave={e => {
+                e.currentTarget.style.borderColor = 'var(--line)';
+                e.currentTarget.style.color = 'var(--off-white)';
+                e.currentTarget.style.background = 'transparent';
+              }}
+            >
+              <Instagram size={18} />
+            </a>
+
+            <a
+              href={`tel:${CONTACT_INFO.phoneTel}`}
               className="nav-phone"
               style={{
                 display: 'inline-flex',
@@ -123,7 +155,7 @@ export default function Navbar() {
               }}
             >
               <Phone size={15} color="var(--orange)" />
-              +91 98765 43210
+              {CONTACT_INFO.phoneDisplay}
             </a>
 
             <a
@@ -203,7 +235,7 @@ export default function Navbar() {
           boxShadow: '-10px 0 30px rgba(0,0,0,0.5)'
         }}
       >
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
           {navLinks.map(link => (
             <a
               key={link.id}
@@ -211,13 +243,13 @@ export default function Navbar() {
               onClick={closeDrawer}
               style={{
                 fontFamily: "'Oswald', sans-serif",
-                fontSize: '1.35rem',
+                fontSize: '1.3rem',
                 textTransform: 'uppercase',
                 color: 'var(--off-white)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                paddingBottom: '12px',
+                paddingBottom: '10px',
                 borderBottom: '1px solid var(--line)',
                 transition: 'color 0.2s ease'
               }}
@@ -230,13 +262,29 @@ export default function Navbar() {
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
           <a
-            href="tel:+919876543210"
+            href={CONTACT_INFO.instagramLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-secondary"
+            style={{
+              justifyContent: 'center',
+              borderColor: 'rgba(225, 48, 108, 0.3)',
+              color: '#f472b6'
+            }}
+          >
+            <Instagram size={16} />
+            Instagram {CONTACT_INFO.instagramHandle}
+          </a>
+
+          <a
+            href={`tel:${CONTACT_INFO.phoneTel}`}
             className="btn-secondary"
             style={{ justifyContent: 'center' }}
           >
             <Phone size={16} />
-            Call Hotline
+            Call ({CONTACT_INFO.phoneDisplay})
           </a>
+
           <a
             href="#booking"
             onClick={closeDrawer}

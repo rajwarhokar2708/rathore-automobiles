@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
+import { Instagram, ArrowUpRight } from 'lucide-react';
 import { SHOWCASE_CATEGORIES, SHOWCASE_ITEMS } from '../data/showcaseData';
+import { CONTACT_INFO } from '../data/contactInfo';
 
 export default function Showcase() {
   const [activeFilter, setActiveFilter] = useState('all');
@@ -19,38 +21,75 @@ export default function Showcase() {
           </p>
         </div>
 
-        {/* Filter Tabs */}
+        {/* Filter Tabs & Instagram CTA */}
         <div style={{
           display: 'flex',
-          gap: '10px',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          gap: '16px',
           marginBottom: '32px',
           flexWrap: 'wrap'
         }}>
-          {SHOWCASE_CATEGORIES.map(cat => {
-            const isActive = activeFilter === cat.id;
-            return (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => setActiveFilter(cat.id)}
-                style={{
-                  background: isActive ? 'var(--orange)' : 'var(--charcoal-light)',
-                  border: `1px solid ${isActive ? 'var(--orange)' : 'var(--line)'}`,
-                  color: isActive ? '#fff' : 'var(--muted)',
-                  padding: '8px 18px',
-                  fontSize: '0.85rem',
-                  fontWeight: 600,
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.05em',
-                  borderRadius: 'var(--radius)',
-                  cursor: 'pointer',
-                  transition: 'var(--transition)'
-                }}
-              >
-                {cat.label}
-              </button>
-            );
-          })}
+          <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+            {SHOWCASE_CATEGORIES.map(cat => {
+              const isActive = activeFilter === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => setActiveFilter(cat.id)}
+                  style={{
+                    background: isActive ? 'var(--orange)' : 'var(--charcoal-light)',
+                    border: `1px solid ${isActive ? 'var(--orange)' : 'var(--line)'}`,
+                    color: isActive ? '#fff' : 'var(--muted)',
+                    padding: '8px 18px',
+                    fontSize: '0.85rem',
+                    fontWeight: 600,
+                    textTransform: 'uppercase',
+                    letterSpacing: '0.05em',
+                    borderRadius: 'var(--radius)',
+                    cursor: 'pointer',
+                    transition: 'var(--transition)'
+                  }}
+                >
+                  {cat.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <a
+            href={CONTACT_INFO.instagramLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '8px',
+              color: '#f472b6',
+              background: 'rgba(225, 48, 108, 0.08)',
+              border: '1px solid rgba(225, 48, 108, 0.3)',
+              padding: '8px 16px',
+              borderRadius: 'var(--radius)',
+              fontSize: '0.85rem',
+              fontWeight: 600,
+              transition: 'var(--transition)'
+            }}
+            onMouseEnter={e => {
+              e.currentTarget.style.background = '#e1306c';
+              e.currentTarget.style.color = '#fff';
+              e.currentTarget.style.borderColor = '#e1306c';
+            }}
+            onMouseLeave={e => {
+              e.currentTarget.style.background = 'rgba(225, 48, 108, 0.08)';
+              e.currentTarget.style.color = '#f472b6';
+              e.currentTarget.style.borderColor = 'rgba(225, 48, 108, 0.3)';
+            }}
+          >
+            <Instagram size={16} />
+            <span>Watch Reels &amp; Stories on Instagram</span>
+            <ArrowUpRight size={14} />
+          </a>
         </div>
 
         {/* Gallery Grid */}

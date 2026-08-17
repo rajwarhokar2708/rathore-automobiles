@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Bell, Phone, MessageSquare } from 'lucide-react';
+import { CONTACT_INFO } from '../data/contactInfo';
 
 export default function EmergencyFAB() {
   const [isOpen, setIsOpen] = useState(false);
@@ -38,7 +39,7 @@ export default function EmergencyFAB() {
           animation: 'slideUp 0.25s ease'
         }}>
           <a
-            href="tel:+919876543210"
+            href={`tel:${CONTACT_INFO.phoneTel}`}
             style={{
               display: 'inline-flex',
               alignItems: 'center',
@@ -65,11 +66,11 @@ export default function EmergencyFAB() {
             }}
           >
             <Phone size={16} color="var(--orange)" />
-            Call 24/7 Roadside Assistance
+            Call 24/7 Roadside Assistance ({CONTACT_INFO.phoneDisplay})
           </a>
 
           <a
-            href="https://wa.me/919876543210?text=Hi%20Rathore%20Automobiles,%20I%20need%20urgent%20roadside%20assistance."
+            href={`https://wa.me/${CONTACT_INFO.whatsappNumber}?text=Hi%20Rathore%20Automobiles,%20I%20need%20urgent%20roadside%20assistance.`}
             target="_blank"
             rel="noopener noreferrer"
             style={{

@@ -1,7 +1,6 @@
 import React from 'react';
-import { Wrench } from 'lucide-react';
-
-const GOOGLE_MAPS_LINK = "https://www.google.com/maps/place/Rathore+Automobiles/@21.1351351,79.0670756,14z/data=!4m6!3m5!1s0x3bd4c086282c44eb:0xf0232309968c0d68!8m2!3d21.1319864!4d79.0678325!16s%2Fg%2F1hm3lgsnn";
+import { Wrench, Instagram, MapPin } from 'lucide-react';
+import { CONTACT_INFO } from '../data/contactInfo';
 
 export default function Footer() {
   return (
@@ -36,9 +35,76 @@ export default function Footer() {
             <p style={{ fontSize: '0.88rem', lineHeight: 1.6, marginBottom: '16px' }}>
               Nagpur's full-service multi-brand car repair, engine diagnostics, precision denting &amp; painting, and 24/7 breakdown assistance garage.
             </p>
-            <p style={{ color: 'var(--orange)', fontWeight: 600, fontSize: '0.85rem' }}>
-              24/7 Breakdown: +91 98765 43210
+            <p style={{ color: 'var(--orange)', fontWeight: 600, fontSize: '0.85rem', marginBottom: '16px' }}>
+              24/7 Breakdown: {CONTACT_INFO.phoneDisplay}
             </p>
+
+            {/* Social Links */}
+            <div style={{ display: 'flex', gap: '10px' }}>
+              <a
+                href={CONTACT_INFO.instagramLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  background: 'rgba(225, 48, 108, 0.1)',
+                  border: '1px solid rgba(225, 48, 108, 0.3)',
+                  color: '#f472b6',
+                  padding: '8px 14px',
+                  borderRadius: 'var(--radius)',
+                  fontSize: '0.82rem',
+                  fontWeight: 600,
+                  transition: 'var(--transition)'
+                }}
+                onMouseEnter={e => {
+                  e.currentTarget.style.background = '#e1306c';
+                  e.currentTarget.style.color = '#fff';
+                }}
+                onMouseLeave={e => {
+                  e.currentTarget.style.background = 'rgba(225, 48, 108, 0.1)';
+                  e.currentTarget.style.color = '#f472b6';
+                }}
+              >
+                <Instagram size={16} />
+                <span>Instagram</span>
+              </a>
+
+              <a
+                href={CONTACT_INFO.mapsLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Google Maps"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  background: 'rgba(255, 255, 255, 0.04)',
+                  border: '1px solid var(--line)',
+                  color: 'var(--off-white)',
+                  padding: '8px 14px',
+                  borderRadius: 'var(--radius)',
+                  fontSize: '0.82rem',
+                  fontWeight: 600,
+                  transition: 'var(--transition)'
+                }}
+                onMouseEnter={e => {
+                  e.currentTarget.style.background = 'var(--orange)';
+                  e.currentTarget.style.color = '#fff';
+                  e.currentTarget.style.borderColor = 'var(--orange)';
+                }}
+                onMouseLeave={e => {
+                  e.currentTarget.style.background = 'rgba(255, 255, 255, 0.04)';
+                  e.currentTarget.style.color = 'var(--off-white)';
+                  e.currentTarget.style.borderColor = 'var(--line)';
+                }}
+              >
+                <MapPin size={16} />
+                <span>Location</span>
+              </a>
+            </div>
           </div>
 
           <div>
@@ -60,12 +126,12 @@ export default function Footer() {
               <li><a href="#faq" style={{ transition: 'color 0.2s' }}>FAQs</a></li>
               <li>
                 <a
-                  href={GOOGLE_MAPS_LINK}
+                  href={CONTACT_INFO.instagramLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  style={{ color: 'var(--orange)' }}
+                  style={{ color: '#f472b6' }}
                 >
-                  Google Maps Location &rarr;
+                  Follow on Instagram &rarr;
                 </a>
               </li>
             </ul>
