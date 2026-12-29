@@ -1,145 +1,128 @@
 import React from 'react';
-import { CheckCircle } from 'lucide-react';
+import { CheckCircle, ArrowRight } from 'lucide-react';
 import { REVIEWS_DATA } from '../data/reviewsData';
+import Reveal from './Reveal';
 
 export default function Reviews() {
   return (
-    <section className="section" id="reviews" style={{ background: '#171716' }}>
+    <section className="section section-cream" id="reviews">
       <div className="wrap">
-        <div className="section-head">
+        <Reveal className="section-head">
           <span className="kicker">Real Customer Feedback</span>
           <h2>Trusted by over 15,000 car owners.</h2>
           <p>
             Read what car owners in Nagpur say about our honest diagnostics, quick delivery times, and transparent pricing.
           </p>
-        </div>
+        </Reveal>
 
         {/* Rating Summary Bar */}
-        <div style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '20px',
-          background: 'var(--charcoal-light)',
-          border: '1px solid var(--line)',
-          padding: '20px 28px',
-          borderRadius: 'var(--radius)',
-          marginBottom: '40px',
-          flexWrap: 'wrap',
-          justifyContent: 'space-between'
-        }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <div style={{
-              fontFamily: "'Oswald', sans-serif",
-              fontSize: '2.4rem',
-              fontWeight: 700,
-              color: '#fbbf24',
-              lineHeight: 1
-            }}>
-              4.9
-            </div>
-            <div>
-              <div style={{ color: '#fbbf24', fontSize: '1.1rem', letterSpacing: '2px' }}>
-                ★★★★★
+        <Reveal>
+          <div style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '20px',
+            background: 'var(--forest)',
+            color: 'var(--cream)',
+            border: '1px solid var(--forest-deep)',
+            padding: 'clamp(18px, 3vw, 24px) clamp(20px, 3.5vw, 30px)',
+            borderRadius: 'var(--radius-lg)',
+            marginBottom: '36px',
+            flexWrap: 'wrap',
+            justifyContent: 'space-between',
+            boxShadow: 'var(--shadow-md)'
+          }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+              <div style={{
+                fontFamily: "'Oswald', sans-serif",
+                fontSize: 'clamp(2.2rem, 4vw, 2.75rem)',
+                fontWeight: 700,
+                color: 'var(--coral)',
+                lineHeight: 1
+              }}>
+                4.9
               </div>
-              <div style={{ fontSize: '0.85rem', color: 'var(--muted)', marginTop: '2px' }}>
-                Based on <strong>385+ Verified Google Reviews</strong>
+              <div>
+                <div style={{ color: '#FBBF24', fontSize: '1.1rem', letterSpacing: '2px' }} aria-label="4.9 out of 5 stars">
+                  ★★★★★
+                </div>
+                <div style={{ fontSize: '0.86rem', color: 'var(--muted-on-dark)', marginTop: '3px' }}>
+                  Based on <strong style={{ color: 'var(--cream)' }}>385+ Verified Google Reviews</strong>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div>
             <a
               href="#booking"
-              className="btn-secondary"
-              style={{ padding: '10px 20px', fontSize: '0.82rem' }}
+              className="btn-primary"
+              style={{ padding: '11px 22px', fontSize: '0.82rem' }}
             >
-              Experience The Difference &rarr;
+              Experience The Difference <ArrowRight size={15} />
             </a>
           </div>
-        </div>
+        </Reveal>
 
         {/* Reviews Grid */}
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-          gap: '24px'
-        }}>
-          {REVIEWS_DATA.map(review => (
-            <div
-              key={review.id}
-              style={{
-                background: 'var(--charcoal-light)',
-                border: '1px solid var(--line)',
-                padding: '28px',
-                borderRadius: '4px',
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between',
-                transition: 'var(--transition)'
-              }}
-              onMouseEnter={e => {
-                e.currentTarget.style.borderColor = 'var(--line-strong)';
-                e.currentTarget.style.transform = 'translateY(-2px)';
-              }}
-              onMouseLeave={e => {
-                e.currentTarget.style.borderColor = 'var(--line)';
-                e.currentTarget.style.transform = 'translateY(0)';
-              }}
-            >
-              <div>
-                <div style={{ color: '#fbbf24', fontSize: '0.95rem', marginBottom: '12px' }}>
-                  {'★'.repeat(review.stars)}
+        <div className="reviews-grid">
+          {REVIEWS_DATA.map((review, idx) => (
+            <Reveal key={review.id} delay={idx * 90} style={{ height: '100%' }}>
+              <article className="review-card">
+                <div>
+                  <div style={{ color: 'var(--star)', fontSize: '1rem', letterSpacing: '2px', marginBottom: '12px' }} aria-label={`${review.stars} out of 5 stars`}>
+                    {'★'.repeat(review.stars)}
+                  </div>
+                  <p style={{
+                    color: 'var(--ink)',
+                    fontSize: '0.93rem',
+                    lineHeight: 1.65,
+                    marginBottom: '22px',
+                    fontStyle: 'italic'
+                  }}>
+                    "{review.text}"
+                  </p>
                 </div>
-                <p style={{
-                  color: 'var(--off-white)',
-                  fontSize: '0.92rem',
-                  lineHeight: 1.6,
-                  marginBottom: '20px',
-                  fontStyle: 'italic'
-                }}>
-                  "{review.text}"
-                </p>
-              </div>
 
-              <div style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '12px',
-                borderTop: '1px solid var(--line)',
-                paddingTop: '16px'
-              }}>
                 <div style={{
-                  width: '38px',
-                  height: '38px',
-                  borderRadius: '50%',
-                  background: 'var(--steel)',
-                  color: 'var(--orange)',
-                  fontFamily: "'Oswald', sans-serif",
-                  fontWeight: 700,
                   display: 'flex',
                   alignItems: 'center',
-                  justifyContent: 'center',
-                  fontSize: '1rem'
+                  gap: '12px',
+                  borderTop: '1px solid var(--line)',
+                  paddingTop: '16px'
                 }}>
-                  {review.initials}
-                </div>
-                <div>
-                  <h5 style={{
-                    fontSize: '0.92rem',
-                    fontWeight: 600,
+                  <div style={{
+                    width: '40px',
+                    height: '40px',
+                    borderRadius: '50%',
+                    background: 'var(--forest)',
+                    color: 'var(--coral)',
+                    fontFamily: "'Oswald', sans-serif",
+                    fontWeight: 700,
                     display: 'flex',
                     alignItems: 'center',
-                    gap: '6px'
+                    justifyContent: 'center',
+                    fontSize: '1rem',
+                    flexShrink: 0
                   }}>
-                    {review.author}
-                    <CheckCircle size={14} color="#38bdf8" />
-                  </h5>
-                  <small style={{ color: 'var(--muted)', fontSize: '0.78rem' }}>
-                    {review.car}
-                  </small>
+                    {review.initials}
+                  </div>
+                  <div>
+                    <div style={{
+                      fontSize: '0.94rem',
+                      fontWeight: 700,
+                      color: 'var(--forest)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '6px'
+                    }}>
+                      {review.author}
+                      <CheckCircle size={14} color="var(--whatsapp)" aria-label="Verified Customer" />
+                    </div>
+                    <small style={{ color: 'var(--muted)', fontSize: '0.79rem' }}>
+                      {review.car}
+                    </small>
+                  </div>
                 </div>
-              </div>
-            </div>
+              </article>
+            </Reveal>
           ))}
         </div>
       </div>

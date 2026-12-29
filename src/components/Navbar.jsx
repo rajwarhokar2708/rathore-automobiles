@@ -1,307 +1,249 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Phone, ArrowRight, Menu, X, Wrench, Instagram } from 'lucide-react';
 import { CONTACT_INFO } from '../data/contactInfo';
+
+const NAV_LINKS = [
+  { href: '#services', label: 'Services', id: 'services' },
+  { href: '#estimator', label: 'Estimator', id: 'estimator' },
+  { href: '#showcase', label: 'Showcase', id: 'showcase' },
+  { href: '#why', label: 'Why Us', id: 'why' },
+  { href: '#process', label: 'Process', id: 'process' },
+  { href: '#reviews', label: 'Reviews', id: 'reviews' },
+  { href: '#faq', label: 'FAQ', id: 'faq' },
+  { href: '#contact', label: 'Contact', id: 'contact' }
+];
 
 export default function Navbar() {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('');
+  const [scrolled, setScrolled] = useState(false);
+  const [progress, setProgress] = useState(0);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      const sections = document.querySelectorAll('section[id]');
-      const scrollY = window.pageYOffset;
-      
-      sections.forEach(current => {
-        const sectionHeight = current.offsetHeight;
-        const sectionTop = current.offsetTop - 130;
-        const sectionId = current.getAttribute('id');
-        
-        if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
-          setActiveSection(sectionId);
-        }
-      });
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+  const closeDrawer = useCallback(() => {
+    setIsDrawerOpen(false);
   }, []);
 
   const toggleDrawer = () => {
     setIsDrawerOpen(prev => !prev);
-    document.body.style.overflow = !isDrawerOpen ? 'hidden' : '';
   };
 
-  const closeDrawer = () => {
-    setIsDrawerOpen(false);
-    document.body.style.overflow = '';
-  };
+  // Sync body scroll lock cleanly with drawer state
+  useEffect(() => {
+    document.body.style.overflow = isDrawerOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isDrawerOpen]);
 
-  const navLinks = [
-    { href: '#services', label: 'Services', id: 'services' },
-    { href: '#estimator', label: 'Estimator', id: 'estimator' },
-    { href: '#showcase', label: 'Showcase', id: 'showcase' },
-    { href: '#why', label: 'Why Us', id: 'why' },
-    { href: '#process', label: 'Process', id: 'process' },
-    { href: '#reviews', label: 'Reviews', id: 'reviews' },
-    { href: '#faq', label: 'FAQ', id: 'faq' },
-    { href: '#contact', label: 'Contact', id: 'contact' }
-  ];
+  // Close drawer on Escape key or resize to desktop
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape' && isDrawerOpen) {
+        closeDrawer();
+      }
+    };
+      const handleResize = () => {
+      if (window.innerWidth > 1160 && isDrawerOpen) {
+        closeDrawer();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('resize', handleResize);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('resize', handleResize);
+    };
+  }, [isDrawerOpen, closeDrawer]);
+
+  // Track scroll progress, sticky elevation, and active section
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollY = window.scrollY;
+      setScrolled(scrollY > 20);
+
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(docHeight > 0 ? Math.min(Math.max(scrollY / docHeight, 0), 1) : 0);
+
+      const sections = Array.from(document.querySelectorAll('section[id]'));
+      let currentActive = '';
+      let bestDist = Infinity;
+      sections.forEach(current => {
+        const rect = current.getBoundingClientRect();
+        if (rect.top <= 180 && rect.bottom >= 140) {
+          const dist = Math.abs(rect.top - 80);
+          if (dist < bestDist) {
+            bestDist = dist;
+            currentActive = current.getAttribute('id');
+          }
+        }
+      });
+      if (currentActive === 'booking') currentActive = 'contact';
+      if (currentActive) setActiveSection(currentActive);
+      else if (scrollY < 200) setActiveSection('');
+    };
+
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   return (
     <>
-      <header style={{
-        position: 'sticky',
-        top: 0,
-        zIndex: 100,
-        background: 'rgba(20, 20, 19, 0.95)',
-        backdropFilter: 'blur(10px)',
-        WebkitBackdropFilter: 'blur(10px)',
-        borderBottom: '1px solid var(--line)',
-        transition: 'var(--transition)'
-      }}>
-        <div className="wrap" style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          padding: '16px 24px'
-        }}>
-          <a href="#" className="brand" style={{
-            fontFamily: "'Oswald', sans-serif",
-            fontWeight: 700,
-            fontSize: '1.35rem',
-            letterSpacing: '0.04em',
-            textTransform: 'uppercase',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '8px'
-          }}>
-            <Wrench size={24} color="var(--orange)" />
-            RATHORE <span style={{ color: 'var(--orange)' }}>AUTOMOBILES</span>
+      <header className={`site-header ${scrolled ? 'scrolled' : ''}`}>
+        <div className="header-inner">
+          <a href="#" className="brand-logo" aria-label="Rathore Automobiles Home">
+            <span className="brand-icon-wrap">
+              <Wrench size={19} />
+            </span>
+            <span>
+              RATHORE <span style={{ color: 'var(--coral)' }}>AUTOMOBILES</span>
+            </span>
           </a>
 
-          <nav className="nav-links" style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '24px',
-            fontSize: '0.88rem',
-            fontWeight: 500,
-            textTransform: 'uppercase',
-            letterSpacing: '0.06em'
-          }}>
-            {navLinks.map(link => (
+          <nav className="nav-links" aria-label="Primary Navigation">
+            {NAV_LINKS.map(link => (
               <a
                 key={link.id}
                 href={link.href}
-                className={activeSection === link.id ? 'active' : ''}
-                style={{
-                  color: activeSection === link.id ? 'var(--orange)' : 'var(--off-white)',
-                  opacity: activeSection === link.id ? 1 : 0.8,
-                  transition: 'var(--transition)',
-                  position: 'relative',
-                  padding: '6px 0'
-                }}
+                className={`nav-link ${activeSection === link.id ? 'active' : ''}`}
               >
                 {link.label}
               </a>
             ))}
           </nav>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            {/* Instagram Quick Link */}
+          <div className="nav-actions">
             <a
               href={CONTACT_INFO.instagramLink}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram Page"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                width: '38px',
-                height: '38px',
-                borderRadius: 'var(--radius)',
-                border: '1px solid var(--line)',
-                color: 'var(--off-white)',
-                transition: 'var(--transition)'
-              }}
-              onMouseEnter={e => {
-                e.currentTarget.style.borderColor = '#e1306c';
-                e.currentTarget.style.color = '#e1306c';
-                e.currentTarget.style.background = 'rgba(225, 48, 108, 0.1)';
-              }}
-              onMouseLeave={e => {
-                e.currentTarget.style.borderColor = 'var(--line)';
-                e.currentTarget.style.color = 'var(--off-white)';
-                e.currentTarget.style.background = 'transparent';
-              }}
+              className="nav-icon-btn nav-ig-desktop"
             >
-              <Instagram size={18} />
+              <Instagram size={17} />
             </a>
 
             <a
               href={`tel:${CONTACT_INFO.phoneTel}`}
               className="nav-phone"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px',
-                fontSize: '0.85rem',
-                fontWeight: 600,
-                color: 'var(--off-white)',
-                padding: '8px 14px',
-                border: '1px solid var(--line)',
-                borderRadius: 'var(--radius)',
-                transition: 'var(--transition)'
-              }}
+              aria-label={`Call ${CONTACT_INFO.phoneDisplay}`}
             >
-              <Phone size={15} color="var(--orange)" />
-              {CONTACT_INFO.phoneDisplay}
+              <Phone size={15} color="var(--coral)" />
+              <span className="nav-phone-text">{CONTACT_INFO.phoneDisplay}</span>
             </a>
 
-            <a
-              href="#booking"
-              className="nav-cta"
-              style={{
-                background: 'var(--orange)',
-                color: '#fff',
-                padding: '9px 20px',
-                fontWeight: 600,
-                fontSize: '0.85rem',
-                textTransform: 'uppercase',
-                letterSpacing: '0.06em',
-                borderRadius: 'var(--radius)',
-                transition: 'var(--transition)',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px',
-                border: 'none',
-                cursor: 'pointer'
-              }}
-            >
+            <a href="#booking" className="btn-primary nav-cta">
               Book Service
             </a>
 
             <button
+              type="button"
               onClick={toggleDrawer}
-              aria-label="Toggle Navigation Menu"
+              aria-label={isDrawerOpen ? 'Close Navigation Menu' : 'Open Navigation Menu'}
+              aria-expanded={isDrawerOpen}
+              aria-controls="mobile-nav-drawer"
               className="menu-toggle-btn"
-              style={{
-                background: 'none',
-                border: 'none',
-                color: 'var(--off-white)',
-                cursor: 'pointer',
-                padding: '6px',
-                display: 'none'
-              }}
             >
-              {isDrawerOpen ? <X size={26} /> : <Menu size={26} />}
+              {isDrawerOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
           </div>
         </div>
+
+        {/* Animated Coral Reading Progress Indicator */}
+        <div
+          className="scroll-progress"
+          style={{ transform: `scaleX(${progress})` }}
+          aria-hidden="true"
+        />
       </header>
 
       {/* Backdrop blur overlay for mobile */}
       <div
+        className={`drawer-backdrop ${isDrawerOpen ? 'open' : ''}`}
         onClick={closeDrawer}
-        style={{
-          position: 'fixed',
-          inset: 0,
-          background: 'rgba(0,0,0,0.7)',
-          backdropFilter: 'blur(4px)',
-          zIndex: 102,
-          opacity: isDrawerOpen ? 1 : 0,
-          pointerEvents: isDrawerOpen ? 'auto' : 'none',
-          transition: 'opacity 0.3s ease'
-        }}
+        aria-hidden="true"
       />
 
       {/* Slide-out Mobile Drawer */}
       <aside
-        style={{
-          position: 'fixed',
-          top: 0,
-          right: isDrawerOpen ? 0 : '-100%',
-          width: '82%',
-          maxWidth: '340px',
-          height: '100vh',
-          background: 'var(--charcoal-light)',
-          borderLeft: '1px solid var(--line)',
-          zIndex: 105,
-          padding: '90px 28px 40px',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'space-between',
-          transition: 'right 0.35s cubic-bezier(0.16, 1, 0.3, 1)',
-          boxShadow: '-10px 0 30px rgba(0,0,0,0.5)'
-        }}
+        id="mobile-nav-drawer"
+        aria-label="Mobile Navigation"
+        aria-hidden={!isDrawerOpen}
+        className={`mobile-drawer ${isDrawerOpen ? 'open' : ''}`}
       >
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
-          {navLinks.map(link => (
-            <a
-              key={link.id}
-              href={link.href}
+        <div>
+          <div style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            paddingBottom: '18px',
+            borderBottom: '1px solid var(--line-on-dark)',
+            marginBottom: '12px'
+          }}>
+            <span style={{
+              fontFamily: "'Oswald', sans-serif",
+              fontSize: '1.15rem',
+              fontWeight: 700,
+              letterSpacing: '0.04em'
+            }}>
+              RATHORE <span style={{ color: 'var(--coral)' }}>AUTOMOBILES</span>
+            </span>
+            <button
+              type="button"
               onClick={closeDrawer}
-              style={{
-                fontFamily: "'Oswald', sans-serif",
-                fontSize: '1.3rem',
-                textTransform: 'uppercase',
-                color: 'var(--off-white)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                paddingBottom: '10px',
-                borderBottom: '1px solid var(--line)',
-                transition: 'color 0.2s ease'
-              }}
+              aria-label="Close Navigation Menu"
+              className="nav-icon-btn"
             >
-              <span>{link.label}</span>
-              <ArrowRight size={18} color="var(--orange)" />
-            </a>
-          ))}
+              <X size={20} />
+            </button>
+          </div>
+
+          <nav style={{ display: 'flex', flexDirection: 'column' }}>
+            {NAV_LINKS.map(link => (
+              <a
+                key={link.id}
+                href={link.href}
+                onClick={closeDrawer}
+                className={`drawer-link ${activeSection === link.id ? 'active' : ''}`}
+              >
+                <span>{link.label}</span>
+                <ArrowRight size={17} color="var(--coral)" />
+              </a>
+            ))}
+          </nav>
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', paddingTop: '12px' }}>
           <a
             href={CONTACT_INFO.instagramLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-secondary"
-            style={{
-              justifyContent: 'center',
-              borderColor: 'rgba(225, 48, 108, 0.3)',
-              color: '#f472b6'
-            }}
+            className="btn-secondary-on-dark"
+            style={{ width: '100%' }}
           >
             <Instagram size={16} />
-            Instagram {CONTACT_INFO.instagramHandle}
+            {CONTACT_INFO.instagramHandle}
           </a>
 
           <a
             href={`tel:${CONTACT_INFO.phoneTel}`}
-            className="btn-secondary"
-            style={{ justifyContent: 'center' }}
+            className="btn-secondary-on-dark"
+            style={{ width: '100%' }}
           >
-            <Phone size={16} />
-            Call ({CONTACT_INFO.phoneDisplay})
+            <Phone size={16} color="var(--coral)" />
+            Call {CONTACT_INFO.phoneDisplay}
           </a>
 
           <a
             href="#booking"
             onClick={closeDrawer}
             className="btn-primary"
-            style={{ justifyContent: 'center' }}
+            style={{ width: '100%' }}
           >
             Book Appointment
           </a>
         </div>
       </aside>
-
-      <style>{`
-        @media (max-width: 960px) {
-          .nav-links, .nav-phone { display: none !important; }
-          .menu-toggle-btn { display: block !important; }
-        }
-      `}</style>
     </>
   );
 }

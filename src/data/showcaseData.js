@@ -29,7 +29,7 @@ export const SHOWCASE_ITEMS = [
     category: 'restoration',
     title: 'Honda City — Engine Bay & Gasket Restoration',
     description: 'Tackled valve cover oil seepage, replaced hardening rubber gaskets, high-pressure steam degreasing, and silicone dressing.',
-    image: 'https://images.unsplash.com/photo-1486006920555-c77dce18193b?auto=format&fit=crop&w=700&q=80',
+    image: 'https://images.unsplash.com/photo-1613214149922-f1809c99b414?auto=format&fit=crop&w=700&q=80',
     beforeTag: 'Oil Leaks / Grease',
     afterTag: 'Degreased & Sealed'
   },

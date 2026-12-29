@@ -1,7 +1,100 @@
 import React, { useState } from 'react';
-import { Instagram, ArrowUpRight } from 'lucide-react';
+import { Instagram, ArrowUpRight, Wrench } from 'lucide-react';
 import { SHOWCASE_CATEGORIES, SHOWCASE_ITEMS } from '../data/showcaseData';
 import { CONTACT_INFO } from '../data/contactInfo';
+import Reveal from './Reveal';
+
+function ShowcaseCard({ item, index }) {
+  const [imgFailed, setImgFailed] = useState(false);
+
+  return (
+    <article
+      className="showcase-card"
+      style={{ animationDelay: `${index * 60}ms` }}
+    >
+      <div className="showcase-img-wrap">
+        {!imgFailed ? (
+          <img
+            src={item.image}
+            alt={item.title}
+            loading="lazy"
+            onError={() => setImgFailed(true)}
+          />
+        ) : (
+          <div style={{
+            width: '100%',
+            height: '100%',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '8px',
+            color: 'var(--cream)',
+            background: 'linear-gradient(135deg, var(--forest), var(--forest-deep))'
+          }}>
+            <Wrench size={32} color="var(--coral)" />
+            <span style={{ fontSize: '0.8rem', opacity: 0.85, textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+              Rathore Workshop Project
+            </span>
+          </div>
+        )}
+
+        <div style={{
+          position: 'absolute',
+          inset: 0,
+          background: 'linear-gradient(to top, rgba(29,49,39,0.72), transparent 52%)',
+          pointerEvents: 'none'
+        }} />
+
+        <span style={{
+          position: 'absolute',
+          bottom: '12px',
+          left: '12px',
+          background: 'rgba(29, 49, 39, 0.9)',
+          color: '#FECACA',
+          border: '1px solid rgba(254, 202, 202, 0.35)',
+          padding: '4px 10px',
+          fontFamily: "'Oswald', sans-serif",
+          fontSize: '0.73rem',
+          letterSpacing: '0.08em',
+          textTransform: 'uppercase',
+          borderRadius: '4px'
+        }}>
+          {item.beforeTag}
+        </span>
+        <span style={{
+          position: 'absolute',
+          bottom: '12px',
+          right: '12px',
+          background: 'rgba(255, 127, 80, 0.95)',
+          color: 'var(--forest-deep)',
+          fontWeight: 700,
+          padding: '4px 10px',
+          fontFamily: "'Oswald', sans-serif",
+          fontSize: '0.73rem',
+          letterSpacing: '0.08em',
+          textTransform: 'uppercase',
+          borderRadius: '4px'
+        }}>
+          {item.afterTag}
+        </span>
+      </div>
+
+      <div style={{ padding: '22px', flex: 1, display: 'flex', flexDirection: 'column' }}>
+        <h3 style={{ fontSize: '1.15rem', marginBottom: '8px', color: 'var(--forest)' }}>
+          {item.title}
+        </h3>
+        <p style={{
+          color: 'var(--muted)',
+          fontSize: '0.88rem',
+          lineHeight: 1.55
+        }}>
+          {item.description}
+        </p>
+      </div>
+    </article>
+  );
+}
 
 export default function Showcase() {
   const [activeFilter, setActiveFilter] = useState('all');
@@ -11,46 +104,36 @@ export default function Showcase() {
     : SHOWCASE_ITEMS.filter(item => item.category === activeFilter);
 
   return (
-    <section className="section" id="showcase">
+    <section className="section section-cream" id="showcase">
       <div className="wrap">
-        <div className="section-head">
+        <Reveal className="section-head">
           <span className="kicker">Proven Craftsmanship</span>
           <h2>Before &amp; after workshop showcase.</h2>
           <p>
             Take a look at how we restore accident-damaged panels, aged paint finishes, and neglected engines back to showroom condition.
           </p>
-        </div>
+        </Reveal>
 
         {/* Filter Tabs & Instagram CTA */}
-        <div style={{
+        <Reveal style={{
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
-          gap: '16px',
+          gap: '14px',
           marginBottom: '32px',
           flexWrap: 'wrap'
         }}>
-          <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }} role="tablist" aria-label="Filter projects">
             {SHOWCASE_CATEGORIES.map(cat => {
               const isActive = activeFilter === cat.id;
               return (
                 <button
                   key={cat.id}
                   type="button"
+                  role="tab"
+                  aria-selected={isActive}
                   onClick={() => setActiveFilter(cat.id)}
-                  style={{
-                    background: isActive ? 'var(--orange)' : 'var(--charcoal-light)',
-                    border: `1px solid ${isActive ? 'var(--orange)' : 'var(--line)'}`,
-                    color: isActive ? '#fff' : 'var(--muted)',
-                    padding: '8px 18px',
-                    fontSize: '0.85rem',
-                    fontWeight: 600,
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.05em',
-                    borderRadius: 'var(--radius)',
-                    cursor: 'pointer',
-                    transition: 'var(--transition)'
-                  }}
+                  className={`filter-tab ${isActive ? 'active' : ''}`}
                 >
                   {cat.label}
                 </button>
@@ -62,126 +145,24 @@ export default function Showcase() {
             href={CONTACT_INFO.instagramLink}
             target="_blank"
             rel="noopener noreferrer"
+            className="btn-secondary"
             style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '8px',
-              color: '#f472b6',
-              background: 'rgba(225, 48, 108, 0.08)',
-              border: '1px solid rgba(225, 48, 108, 0.3)',
-              padding: '8px 16px',
-              borderRadius: 'var(--radius)',
-              fontSize: '0.85rem',
-              fontWeight: 600,
-              transition: 'var(--transition)'
-            }}
-            onMouseEnter={e => {
-              e.currentTarget.style.background = '#e1306c';
-              e.currentTarget.style.color = '#fff';
-              e.currentTarget.style.borderColor = '#e1306c';
-            }}
-            onMouseLeave={e => {
-              e.currentTarget.style.background = 'rgba(225, 48, 108, 0.08)';
-              e.currentTarget.style.color = '#f472b6';
-              e.currentTarget.style.borderColor = 'rgba(225, 48, 108, 0.3)';
+              padding: '9px 16px',
+              fontSize: '0.8rem',
+              borderColor: 'var(--coral-deep)',
+              color: 'var(--coral-deep)'
             }}
           >
             <Instagram size={16} />
-            <span>Watch Reels &amp; Stories on Instagram</span>
+            <span>Reels &amp; Stories</span>
             <ArrowUpRight size={14} />
           </a>
-        </div>
+        </Reveal>
 
         {/* Gallery Grid */}
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-          gap: '24px'
-        }}>
-          {filteredItems.map(item => (
-            <div
-              key={item.id}
-              style={{
-                background: 'var(--charcoal-light)',
-                border: '1px solid var(--line)',
-                borderRadius: '4px',
-                overflow: 'hidden',
-                transition: 'var(--transition)'
-              }}
-              onMouseEnter={e => {
-                e.currentTarget.style.transform = 'translateY(-4px)';
-                e.currentTarget.style.borderColor = 'var(--orange)';
-                e.currentTarget.style.boxShadow = '0 10px 24px rgba(0,0,0,0.4)';
-              }}
-              onMouseLeave={e => {
-                e.currentTarget.style.transform = 'translateY(0)';
-                e.currentTarget.style.borderColor = 'var(--line)';
-                e.currentTarget.style.boxShadow = 'none';
-              }}
-            >
-              <div style={{
-                position: 'relative',
-                height: '220px',
-                background: 'var(--steel)',
-                overflow: 'hidden'
-              }}>
-                <img
-                  src={item.image}
-                  alt={item.title}
-                  loading="lazy"
-                  style={{
-                    width: '100%',
-                    height: '100%',
-                    objectFit: 'cover'
-                  }}
-                />
-                <span style={{
-                  position: 'absolute',
-                  bottom: '12px',
-                  left: '12px',
-                  background: 'rgba(20, 20, 19, 0.85)',
-                  color: '#f87171',
-                  border: '1px solid rgba(248, 113, 113, 0.4)',
-                  padding: '4px 10px',
-                  fontFamily: "'Oswald', sans-serif",
-                  fontSize: '0.75rem',
-                  letterSpacing: '0.08em',
-                  textTransform: 'uppercase',
-                  borderRadius: '2px'
-                }}>
-                  {item.beforeTag}
-                </span>
-                <span style={{
-                  position: 'absolute',
-                  bottom: '12px',
-                  right: '12px',
-                  background: 'rgba(20, 20, 19, 0.85)',
-                  color: '#4ade80',
-                  border: '1px solid rgba(74, 222, 128, 0.4)',
-                  padding: '4px 10px',
-                  fontFamily: "'Oswald', sans-serif",
-                  fontSize: '0.75rem',
-                  letterSpacing: '0.08em',
-                  textTransform: 'uppercase',
-                  borderRadius: '2px'
-                }}>
-                  {item.afterTag}
-                </span>
-              </div>
-
-              <div style={{ padding: '20px' }}>
-                <h4 style={{ fontSize: '1.1rem', marginBottom: '6px' }}>
-                  {item.title}
-                </h4>
-                <p style={{
-                  color: 'var(--muted)',
-                  fontSize: '0.86rem',
-                  lineHeight: 1.5
-                }}>
-                  {item.description}
-                </p>
-              </div>
-            </div>
+        <div className="showcase-grid" key={activeFilter}>
+          {filteredItems.map((item, idx) => (
+            <ShowcaseCard key={item.id} item={item} index={idx} />
           ))}
         </div>
       </div>

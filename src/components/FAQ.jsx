@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { FAQ_DATA } from '../data/faqData';
+import Reveal from './Reveal';
 
 export default function FAQ() {
   const [openId, setOpenId] = useState(1);
@@ -10,73 +11,67 @@ export default function FAQ() {
   };
 
   return (
-    <section className="section" id="faq">
+    <section className="section section-cream-alt" id="faq">
       <div className="wrap">
-        <div className="section-head center">
+        <Reveal className="section-head center">
           <span className="kicker">Frequently Asked Questions</span>
           <h2>Got questions? We have answers.</h2>
           <p>
             Everything you need to know about our repair processes, parts warranty, and doorstep services in Nagpur.
           </p>
-        </div>
+        </Reveal>
 
         <div style={{ maxWidth: '860px', margin: '0 auto' }}>
-          {FAQ_DATA.map(item => {
+          {FAQ_DATA.map((item, idx) => {
             const isOpen = openId === item.id;
+            const panelId = `faq-panel-${item.id}`;
             return (
-              <div
-                key={item.id}
-                style={{
-                  border: `1px solid ${isOpen ? 'var(--orange)' : 'var(--line)'}`,
-                  background: 'var(--charcoal-light)',
-                  marginBottom: '12px',
-                  borderRadius: 'var(--radius)',
-                  overflow: 'hidden',
-                  transition: 'border-color 0.2s ease'
-                }}
-              >
-                <button
-                  type="button"
-                  onClick={() => toggleAccordion(item.id)}
-                  style={{
-                    width: '100%',
-                    textAlign: 'left',
-                    background: 'none',
-                    border: 'none',
-                    padding: '22px 24px',
-                    color: 'var(--off-white)',
-                    fontFamily: "'Oswald', sans-serif",
-                    fontSize: '1.15rem',
-                    letterSpacing: '0.02em',
-                    cursor: 'pointer',
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'center'
-                  }}
-                >
-                  <span>{item.question}</span>
-                  <ChevronDown
-                    size={20}
-                    color="var(--orange)"
-                    style={{
-                      transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
-                      transition: 'transform 0.3s ease',
-                      flexShrink: 0
-                    }}
-                  />
-                </button>
+              <Reveal key={item.id} delay={idx * 60}>
+                <div className={`faq-item ${isOpen ? 'open' : ''}`}>
+                  <button
+                    type="button"
+                    className="faq-trigger"
+                    onClick={() => toggleAccordion(item.id)}
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                  >
+                    <span>{item.question}</span>
+                    <span style={{
+                      width: '32px',
+                      height: '32px',
+                      borderRadius: '50%',
+                      background: isOpen ? 'var(--coral)' : 'var(--cream)',
+                      color: isOpen ? 'var(--forest-deep)' : 'var(--forest)',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      flexShrink: 0,
+                      transition: 'var(--transition)'
+                    }}>
+                      <ChevronDown
+                        size={18}
+                        style={{
+                          transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+                          transition: 'transform 0.3s var(--ease-out)'
+                        }}
+                      />
+                    </span>
+                  </button>
 
-                <div style={{
-                  maxHeight: isOpen ? '300px' : '0',
-                  overflow: 'hidden',
-                  transition: 'max-height 0.35s cubic-bezier(0, 1, 0, 1)',
-                  padding: isOpen ? '0 24px 22px' : '0 24px'
-                }}>
-                  <p style={{ color: 'var(--muted)', fontSize: '0.94rem', lineHeight: 1.6 }}>
-                    {item.answer}
-                  </p>
+                  <div id={panelId} className="faq-panel" role="region" aria-hidden={!isOpen}>
+                    <div className="faq-panel-inner">
+                      <p style={{
+                        color: 'var(--muted)',
+                        fontSize: '0.94rem',
+                        lineHeight: 1.65,
+                        padding: '0 22px 22px'
+                      }}>
+                        {item.answer}
+                      </p>
+                    </div>
+                  </div>
                 </div>
-              </div>
+              </Reveal>
             );
           })}
         </div>

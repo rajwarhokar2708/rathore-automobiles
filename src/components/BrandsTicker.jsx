@@ -17,66 +17,31 @@ const BRANDS = [
 ];
 
 export default function BrandsTicker() {
+  // Duplicate once for seamless infinite CSS marquee loop
+  const trackItems = [...BRANDS, ...BRANDS];
+
   return (
-    <section style={{
-      padding: '40px 0',
-      background: 'var(--charcoal-light)',
-      borderBottom: '1px solid var(--line)',
-      overflow: 'hidden'
-    }}>
+    <section className="ticker-section" aria-label="Supported Car Brands">
       <div style={{
         textAlign: 'center',
         color: 'var(--muted)',
-        fontSize: '0.78rem',
+        fontSize: '0.76rem',
+        fontWeight: 700,
         letterSpacing: '0.18em',
         textTransform: 'uppercase',
-        marginBottom: '24px'
+        marginBottom: '20px',
+        padding: '0 16px'
       }}>
         Specialized Maintenance For All Leading Car Makers
       </div>
 
-      <div style={{
-        position: 'relative',
-        width: '100%',
-        overflow: 'hidden',
-        maskImage: 'linear-gradient(to right, transparent, black 15%, black 85%, transparent)',
-        WebkitMaskImage: 'linear-gradient(to right, transparent, black 15%, black 85%, transparent)'
-      }}>
-        <div style={{
-          display: 'flex',
-          gap: '24px',
-          alignItems: 'center',
-          justifyContent: 'center',
-          flexWrap: 'wrap',
-          padding: '0 20px'
-        }}>
-          {BRANDS.map((brand, idx) => (
+      <div className="ticker-viewport">
+        <div className="ticker-track">
+          {trackItems.map((brand, idx) => (
             <div
-              key={idx}
-              style={{
-                background: 'rgba(255, 255, 255, 0.03)',
-                border: '1px solid var(--line)',
-                padding: '8px 18px',
-                borderRadius: 'var(--radius)',
-                fontFamily: "'Oswald', sans-serif",
-                fontSize: '0.95rem',
-                letterSpacing: '0.08em',
-                color: 'var(--muted)',
-                transition: 'var(--transition)',
-                cursor: 'default'
-              }}
-              onMouseEnter={e => {
-                e.currentTarget.style.color = 'var(--off-white)';
-                e.currentTarget.style.borderColor = 'var(--orange)';
-                e.currentTarget.style.background = 'rgba(232, 93, 37, 0.08)';
-                e.currentTarget.style.transform = 'translateY(-2px)';
-              }}
-              onMouseLeave={e => {
-                e.currentTarget.style.color = 'var(--muted)';
-                e.currentTarget.style.borderColor = 'var(--line)';
-                e.currentTarget.style.background = 'rgba(255, 255, 255, 0.03)';
-                e.currentTarget.style.transform = 'translateY(0)';
-              }}
+              key={`${brand}-${idx}`}
+              className="brand-pill"
+              aria-hidden={idx >= BRANDS.length ? 'true' : undefined}
             >
               {brand}
             </div>

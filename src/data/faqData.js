@@ -22,6 +22,6 @@ export const FAQ_DATA = [
   {
     id: 5,
     question: "What should I do if my car breaks down unexpectedly on the road?",
-    answer: "Call our 24/7 Emergency Roadside Assistance Hotline at +91 73879 75037 or tap the floating orange emergency button on this page. We dispatch an on-site technician or flatbed towing truck immediately to your location in Nagpur."
+    answer: "Call our 24/7 Emergency Roadside Assistance Hotline at +91 73879 75037 or tap the floating coral emergency button on this page. We dispatch an on-site technician or flatbed towing truck immediately to your location in Nagpur."
   }
 ];

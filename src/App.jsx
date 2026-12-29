@@ -14,6 +14,7 @@ import ContactMap from './components/ContactMap';
 import EmergencyFAB from './components/EmergencyFAB';
 import ConfirmationModal from './components/ConfirmationModal';
 import Footer from './components/Footer';
+import Reveal from './components/Reveal';
 
 export default function App() {
   const [selectedService, setSelectedService] = useState('General Servicing');
@@ -48,29 +49,26 @@ export default function App() {
         <FAQ />
 
         {/* Booking & Contact Section */}
-        <section className="section" id="booking" style={{ borderBottom: 'none' }}>
+        <section className="section section-cream" id="booking" style={{ borderBottom: 'none' }}>
           <div className="wrap">
-            <div className="section-head">
+            <Reveal className="section-head">
               <span className="kicker">Schedule Your Visit</span>
               <h2>Book your car service or ask an expert.</h2>
               <p>
                 Fill out the form below for instant booking confirmation or direct WhatsApp submission.
               </p>
-            </div>
+            </Reveal>
 
-            <div
-              id="contact"
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-                gap: '40px'
-              }}
-            >
-              <BookingForm
-                preselectedService={selectedService}
-                onBookingSuccess={handleBookingSuccess}
-              />
-              <ContactMap />
+            <div id="contact" className="booking-contact-grid">
+              <Reveal direction="left">
+                <BookingForm
+                  preselectedService={selectedService}
+                  onBookingSuccess={handleBookingSuccess}
+                />
+              </Reveal>
+              <Reveal direction="right" delay={100}>
+                <ContactMap />
+              </Reveal>
             </div>
           </div>
         </section>

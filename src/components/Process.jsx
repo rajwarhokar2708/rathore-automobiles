@@ -1,4 +1,5 @@
 import React from 'react';
+import Reveal from './Reveal';
 
 const STEPS = [
   {
@@ -25,57 +26,26 @@ const STEPS = [
 
 export default function Process() {
   return (
-    <section className="section" id="process">
+    <section className="section section-forest" id="process">
       <div className="wrap">
-        <div className="section-head">
+        <Reveal className="section-head">
           <span className="kicker">Transparent Workflow</span>
           <h2>From drop-off to drive-out in 4 clear steps.</h2>
-        </div>
+        </Reveal>
 
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           {STEPS.map((item, idx) => (
-            <div
-              key={item.step}
-              style={{
-                display: 'grid',
-                gridTemplateColumns: '80px 1.2fr 1.8fr',
-                gap: '24px',
-                padding: '28px 0',
-                borderTop: '1px solid var(--line)',
-                borderBottom: idx === STEPS.length - 1 ? '1px solid var(--line)' : 'none',
-                alignItems: 'center',
-                transition: 'background 0.2s ease'
-              }}
-              onMouseEnter={e => {
-                e.currentTarget.style.background = 'rgba(255, 255, 255, 0.015)';
-                const stepEl = e.currentTarget.querySelector('.process-num');
-                if (stepEl) stepEl.style.color = 'var(--orange)';
-              }}
-              onMouseLeave={e => {
-                e.currentTarget.style.background = 'transparent';
-                const stepEl = e.currentTarget.querySelector('.process-num');
-                if (stepEl) stepEl.style.color = 'var(--steel-hover)';
-              }}
-            >
-              <div
-                className="process-num"
-                style={{
-                  fontFamily: "'Oswald', sans-serif",
-                  fontSize: '2.2rem',
-                  fontWeight: 700,
-                  color: 'var(--steel-hover)',
-                  transition: 'color 0.2s ease'
-                }}
-              >
-                {item.step}
+            <Reveal key={item.step} delay={idx * 90}>
+              <div className="process-row">
+                <div className="process-num">{item.step}</div>
+                <h3 style={{ fontWeight: 700, fontSize: '1.22rem', color: 'var(--cream)' }}>
+                  {item.title}
+                </h3>
+                <p style={{ color: 'var(--muted-on-dark)', fontSize: '0.94rem', lineHeight: 1.6 }}>
+                  {item.description}
+                </p>
               </div>
-              <h4 style={{ fontWeight: 600, fontSize: '1.15rem' }}>
-                {item.title}
-              </h4>
-              <p style={{ color: 'var(--muted)', fontSize: '0.94rem' }}>
-                {item.description}
-              </p>
-            </div>
+            </Reveal>
           ))}
         </div>
       </div>

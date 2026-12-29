@@ -1,4 +1,5 @@
 import React from 'react';
+import Reveal from './Reveal';
 
 const REASONS = [
   {
@@ -23,162 +24,124 @@ const REASONS = [
   }
 ];
 
+const HIGHLIGHTS = [
+  { title: '6 Months', desc: 'Service & Workmanship Warranty' },
+  { title: '24/7 Helpline', desc: 'On-Spot Roadside Breakdown Support' },
+  { title: '100% Digital', desc: 'Job Cards & WhatsApp Estimates' },
+  { title: 'Same-Day', desc: 'Return on Scheduled Servicing' }
+];
+
 export default function WhyUs() {
   return (
-    <section className="section" id="why">
+    <section className="section section-cream-alt" id="why">
       <div className="wrap">
-        <div className="section-head">
+        <Reveal className="section-head">
           <span className="kicker">Why Rathore Automobiles</span>
           <h2>Straight answers, fair pricing, real accountability.</h2>
-        </div>
+        </Reveal>
 
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-          gap: '50px',
-          alignItems: 'start'
-        }}>
+        <div className="why-grid">
           <ul style={{ listStyle: 'none' }}>
             {REASONS.map((r, i) => (
-              <li
+              <Reveal
+                as="li"
                 key={r.num}
+                delay={i * 80}
+                direction="left"
                 style={{
                   display: 'flex',
                   gap: '20px',
                   padding: '24px 0',
-                  borderTop: '1px solid var(--line)',
-                  borderBottom: i === REASONS.length - 1 ? '1px solid var(--line)' : 'none'
+                  borderTop: '1px solid var(--line-strong)',
+                  borderBottom: i === REASONS.length - 1 ? '1px solid var(--line-strong)' : 'none'
                 }}
               >
                 <span style={{
                   fontFamily: "'Oswald', sans-serif",
-                  color: 'var(--orange)',
+                  color: 'var(--coral-deep)',
                   fontWeight: 700,
-                  fontSize: '1.1rem',
-                  minWidth: '28px'
+                  fontSize: '1.2rem',
+                  minWidth: '30px'
                 }}>
                   {r.num}
                 </span>
                 <div>
-                  <h4 style={{ fontWeight: 600, fontSize: '1.1rem', marginBottom: '6px' }}>
+                  <h3 style={{ fontWeight: 700, fontSize: '1.15rem', marginBottom: '6px', color: 'var(--forest)' }}>
                     {r.title}
-                  </h4>
-                  <p style={{ color: 'var(--muted)', fontSize: '0.92rem' }}>
+                  </h3>
+                  <p style={{ color: 'var(--muted)', fontSize: '0.93rem', lineHeight: 1.58 }}>
                     {r.text}
                   </p>
                 </div>
-              </li>
+              </Reveal>
             ))}
           </ul>
 
-          <div style={{
-            background: 'var(--steel)',
-            borderRadius: '4px',
-            padding: '44px',
-            minHeight: '420px',
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'space-between',
-            position: 'relative',
-            overflow: 'hidden',
-            border: '1px solid var(--line)'
-          }}>
-            {/* Animated rotating gear */}
-            <div style={{
-              position: 'absolute',
-              top: '-60px',
-              right: '-60px',
-              width: '280px',
-              height: '280px',
-              border: '2px dashed rgba(242, 240, 234, 0.12)',
-              borderRadius: '50%',
-              animation: 'spin 45s linear infinite'
-            }}>
+          <Reveal direction="right" delay={120}>
+            <div className="why-visual-card">
+              {/* Animated concentric orbital rings */}
+              <div
+                aria-hidden="true"
+                style={{
+                  position: 'absolute',
+                  top: '-68px',
+                  right: '-68px',
+                  width: '280px',
+                  height: '280px',
+                  border: '2px dashed rgba(243, 234, 219, 0.16)',
+                  borderRadius: '50%',
+                  animation: 'spinSlow 45s linear infinite',
+                  pointerEvents: 'none'
+                }}
+              >
+                <div style={{
+                  position: 'absolute',
+                  inset: '36px',
+                  border: '2px dashed rgba(255, 127, 80, 0.38)',
+                  borderRadius: '50%',
+                  animation: 'spinSlow 30s linear infinite reverse'
+                }} />
+              </div>
+
               <div style={{
-                position: 'absolute',
-                inset: '35px',
-                border: '2px dashed rgba(232, 93, 37, 0.2)',
-                borderRadius: '50%',
-                animation: 'spin 30s linear infinite reverse'
-              }} />
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))',
+                gap: '14px',
+                position: 'relative',
+                zIndex: 2
+              }}>
+                {HIGHLIGHTS.map(h => (
+                  <div key={h.title} className="why-stat-tile">
+                    <strong style={{
+                      display: 'block',
+                      fontFamily: "'Oswald', sans-serif",
+                      fontSize: '1.15rem',
+                      color: 'var(--coral)',
+                      letterSpacing: '0.03em'
+                    }}>
+                      {h.title}
+                    </strong>
+                    <span style={{ fontSize: '0.8rem', color: 'var(--muted-on-dark)', lineHeight: 1.4, display: 'block', marginTop: '4px' }}>
+                      {h.desc}
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              <p style={{
+                fontFamily: "'Oswald', sans-serif",
+                fontSize: 'clamp(1.35rem, 2.6vw, 1.75rem)',
+                fontWeight: 600,
+                lineHeight: 1.25,
+                position: 'relative',
+                zIndex: 2,
+                marginTop: '34px',
+                color: 'var(--cream)'
+              }}>
+                "We fix every vehicle as if it were <span style={{ color: 'var(--coral)' }}>our own family car</span>."
+              </p>
             </div>
-
-            <div style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))',
-              gap: '16px',
-              position: 'relative',
-              zIndex: 2
-            }}>
-              <div style={{
-                background: 'rgba(20, 20, 19, 0.6)',
-                padding: '16px',
-                borderRadius: 'var(--radius)',
-                border: '1px solid var(--line)'
-              }}>
-                <strong style={{ display: 'block', fontFamily: "'Oswald', sans-serif", fontSize: '1.1rem', color: 'var(--orange)' }}>
-                  6 Months
-                </strong>
-                <span style={{ fontSize: '0.8rem', color: 'var(--muted)' }}>
-                  Service &amp; Workmanship Warranty
-                </span>
-              </div>
-
-              <div style={{
-                background: 'rgba(20, 20, 19, 0.6)',
-                padding: '16px',
-                borderRadius: 'var(--radius)',
-                border: '1px solid var(--line)'
-              }}>
-                <strong style={{ display: 'block', fontFamily: "'Oswald', sans-serif", fontSize: '1.1rem', color: 'var(--orange)' }}>
-                  24/7 Helpline
-                </strong>
-                <span style={{ fontSize: '0.8rem', color: 'var(--muted)' }}>
-                  On-Spot Roadside Breakdown Support
-                </span>
-              </div>
-
-              <div style={{
-                background: 'rgba(20, 20, 19, 0.6)',
-                padding: '16px',
-                borderRadius: 'var(--radius)',
-                border: '1px solid var(--line)'
-              }}>
-                <strong style={{ display: 'block', fontFamily: "'Oswald', sans-serif", fontSize: '1.1rem', color: 'var(--orange)' }}>
-                  100% Digital
-                </strong>
-                <span style={{ fontSize: '0.8rem', color: 'var(--muted)' }}>
-                  Job Cards &amp; WhatsApp Estimates
-                </span>
-              </div>
-
-              <div style={{
-                background: 'rgba(20, 20, 19, 0.6)',
-                padding: '16px',
-                borderRadius: 'var(--radius)',
-                border: '1px solid var(--line)'
-              }}>
-                <strong style={{ display: 'block', fontFamily: "'Oswald', sans-serif", fontSize: '1.1rem', color: 'var(--orange)' }}>
-                  Same-Day
-                </strong>
-                <span style={{ fontSize: '0.8rem', color: 'var(--muted)' }}>
-                  Return on Scheduled Servicing
-                </span>
-              </div>
-            </div>
-
-            <p style={{
-              fontFamily: "'Oswald', sans-serif",
-              fontSize: '1.7rem',
-              fontWeight: 600,
-              lineHeight: 1.25,
-              position: 'relative',
-              zIndex: 2,
-              marginTop: '32px'
-            }}>
-              "We fix every vehicle as if it were <span style={{ color: 'var(--orange)' }}>our own family car</span>."
-            </p>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

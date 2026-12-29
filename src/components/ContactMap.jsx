@@ -4,25 +4,27 @@ import { CONTACT_INFO } from '../data/contactInfo';
 
 export default function ContactMap() {
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
       <div style={{
-        background: 'var(--steel)',
-        borderRadius: '4px',
-        padding: '28px',
-        border: '1px solid var(--line)'
+        background: 'var(--forest)',
+        color: 'var(--cream)',
+        borderRadius: 'var(--radius-lg)',
+        padding: 'clamp(22px, 3vw, 30px)',
+        boxShadow: 'var(--shadow-md)',
+        border: '1px solid var(--forest-deep)'
       }}>
-        <h4 style={{ fontSize: '1.25rem', marginBottom: '20px' }}>
+        <h3 style={{ fontSize: '1.35rem', marginBottom: '20px', color: 'var(--cream)' }}>
           Workshop Location &amp; Contact
-        </h4>
+        </h3>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <div style={{ display: 'flex', gap: '14px', alignItems: 'flex-start' }}>
-            <MapPin size={20} color="var(--orange)" style={{ flexShrink: 0, marginTop: '2px' }} />
+            <MapPin size={20} color="var(--coral)" style={{ flexShrink: 0, marginTop: '2px' }} />
             <div>
-              <div style={{ fontSize: '0.72rem', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--muted)' }}>
+              <div style={{ fontSize: '0.72rem', letterSpacing: '0.09em', textTransform: 'uppercase', color: 'var(--muted-on-dark)' }}>
                 Workshop Address
               </div>
-              <div style={{ fontSize: '0.95rem', color: 'var(--off-white)', marginTop: '2px' }}>
+              <div style={{ fontSize: '0.94rem', color: 'var(--cream)', marginTop: '2px' }}>
                 <strong>{CONTACT_INFO.businessName}</strong><br />
                 Nagpur, Maharashtra 440010
               </div>
@@ -30,13 +32,13 @@ export default function ContactMap() {
           </div>
 
           <div style={{ display: 'flex', gap: '14px', alignItems: 'flex-start' }}>
-            <Phone size={20} color="var(--orange)" style={{ flexShrink: 0, marginTop: '2px' }} />
+            <Phone size={20} color="var(--coral)" style={{ flexShrink: 0, marginTop: '2px' }} />
             <div>
-              <div style={{ fontSize: '0.72rem', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--muted)' }}>
+              <div style={{ fontSize: '0.72rem', letterSpacing: '0.09em', textTransform: 'uppercase', color: 'var(--muted-on-dark)' }}>
                 Phone &amp; 24/7 Breakdown Hotline
               </div>
               <div style={{ fontSize: '0.95rem', marginTop: '2px' }}>
-                <a href={`tel:${CONTACT_INFO.phoneTel}`} style={{ color: 'var(--orange)', fontWeight: 600 }}>
+                <a href={`tel:${CONTACT_INFO.phoneTel}`} style={{ color: 'var(--coral)', fontWeight: 700 }}>
                   {CONTACT_INFO.phoneDisplay}
                 </a>
               </div>
@@ -44,17 +46,17 @@ export default function ContactMap() {
           </div>
 
           <div style={{ display: 'flex', gap: '14px', alignItems: 'flex-start' }}>
-            <Instagram size={20} color="#e1306c" style={{ flexShrink: 0, marginTop: '2px' }} />
+            <Instagram size={20} color="var(--coral)" style={{ flexShrink: 0, marginTop: '2px' }} />
             <div>
-              <div style={{ fontSize: '0.72rem', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--muted)' }}>
+              <div style={{ fontSize: '0.72rem', letterSpacing: '0.09em', textTransform: 'uppercase', color: 'var(--muted-on-dark)' }}>
                 Instagram Official
               </div>
-              <div style={{ fontSize: '0.95rem', marginTop: '2px' }}>
+              <div style={{ fontSize: '0.95rem', marginTop: '2px', overflowWrap: 'anywhere' }}>
                 <a
                   href={CONTACT_INFO.instagramLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  style={{ color: '#f472b6', fontWeight: 600 }}
+                  style={{ color: 'var(--cream)', fontWeight: 600, textDecoration: 'underline', textDecorationColor: 'var(--coral)', textUnderlineOffset: '3px' }}
                 >
                   {CONTACT_INFO.instagramHandle} &rarr;
                 </a>
@@ -63,40 +65,43 @@ export default function ContactMap() {
           </div>
 
           <div style={{ display: 'flex', gap: '14px', alignItems: 'flex-start' }}>
-            <Mail size={20} color="var(--orange)" style={{ flexShrink: 0, marginTop: '2px' }} />
+            <Mail size={20} color="var(--coral)" style={{ flexShrink: 0, marginTop: '2px' }} />
             <div>
-              <div style={{ fontSize: '0.72rem', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--muted)' }}>
+              <div style={{ fontSize: '0.72rem', letterSpacing: '0.09em', textTransform: 'uppercase', color: 'var(--muted-on-dark)' }}>
                 Email Inquiries
               </div>
-              <div style={{ fontSize: '0.95rem', color: 'var(--off-white)', marginTop: '2px' }}>
-                {CONTACT_INFO.email}
+              <div style={{ fontSize: '0.94rem', color: 'var(--cream)', marginTop: '2px', overflowWrap: 'anywhere' }}>
+                <a href={`mailto:${CONTACT_INFO.email}`} style={{ color: 'var(--cream)' }}>
+                  {CONTACT_INFO.email}
+                </a>
               </div>
             </div>
           </div>
 
           <div style={{ display: 'flex', gap: '14px', alignItems: 'flex-start' }}>
-            <Clock size={20} color="var(--orange)" style={{ flexShrink: 0, marginTop: '2px' }} />
+            <Clock size={20} color="var(--coral)" style={{ flexShrink: 0, marginTop: '2px' }} />
             <div>
-              <div style={{ fontSize: '0.72rem', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--muted)' }}>
+              <div style={{ fontSize: '0.72rem', letterSpacing: '0.09em', textTransform: 'uppercase', color: 'var(--muted-on-dark)' }}>
                 Working Hours
               </div>
-              <div style={{ fontSize: '0.95rem', color: 'var(--off-white)', marginTop: '2px' }}>
+              <div style={{ fontSize: '0.94rem', color: 'var(--cream)', marginTop: '2px' }}>
                 {CONTACT_INFO.workingHours}<br />
-                <small style={{ color: 'var(--muted)' }}>Sunday: Emergency Breakdown Support Only</small>
+                <small style={{ color: 'var(--muted-on-dark)' }}>Sunday: Emergency Breakdown Support Only</small>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Real Google Maps Embed for Rathore Automobiles, Nagpur */}
+      {/* Real Google Maps Embed */}
       <div style={{
-        background: 'var(--steel)',
-        borderRadius: '4px',
+        background: 'var(--cream-dark)',
+        borderRadius: 'var(--radius-lg)',
         overflow: 'hidden',
-        border: '1px solid var(--line)',
+        border: '1px solid var(--line-strong)',
         height: '250px',
-        position: 'relative'
+        position: 'relative',
+        boxShadow: 'var(--shadow-sm)'
       }}>
         <iframe
           src={CONTACT_INFO.mapsEmbed}
@@ -108,7 +113,7 @@ export default function ContactMap() {
             width: '100%',
             height: '100%',
             border: 'none',
-            filter: 'grayscale(80%) invert(90%) contrast(90%)'
+            filter: 'saturate(0.85) contrast(1.02)'
           }}
         />
       </div>
@@ -117,34 +122,11 @@ export default function ContactMap() {
         href={CONTACT_INFO.mapsLink}
         target="_blank"
         rel="noopener noreferrer"
-        style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: '8px',
-          background: 'var(--charcoal-light)',
-          border: '1px solid var(--line-strong)',
-          color: 'var(--off-white)',
-          padding: '10px 18px',
-          borderRadius: 'var(--radius)',
-          fontSize: '0.85rem',
-          fontWeight: 600,
-          transition: 'var(--transition)',
-          width: '100%',
-          justifyContent: 'center'
-        }}
-        onMouseEnter={e => {
-          e.currentTarget.style.borderColor = 'var(--orange)';
-          e.currentTarget.style.color = 'var(--orange)';
-          e.currentTarget.style.background = 'rgba(232, 93, 37, 0.08)';
-        }}
-        onMouseLeave={e => {
-          e.currentTarget.style.borderColor = 'var(--line-strong)';
-          e.currentTarget.style.color = 'var(--off-white)';
-          e.currentTarget.style.background = 'var(--charcoal-light)';
-        }}
+        className="btn-secondary"
+        style={{ width: '100%' }}
       >
         <Navigation size={16} />
-        Open in Google Maps / Get Driving Directions &rarr;
+        Get Driving Directions &rarr;
       </a>
     </div>
   );
